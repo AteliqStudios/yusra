@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yusra: An Official Investigation</title>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3b0;--ink:#2b1b3d;--pink:#ff5d8f;--teal:#00b8a9;--card:#ffffff;}
+@media (prefers-color-scheme: dark){:root{--bg:#2b1b3d;--ink:#fff3b0;--pink:#ff7aa5;--teal:#3fd6c8;--card:#3b2754;}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;line-height:1.6;padding:0 16px 60px}
+.wrap{max-width:720px;margin:0 auto}
+header{text-align:center;padding:48px 0 24px}
+.stamp{display:inline-block;border:3px solid var(--pink);color:var(--pink);padding:4px 14px;font-weight:800;transform:rotate(-4deg);border-radius:6px;margin-bottom:12px}
+h1{font-family:'Bowlby One',Impact,sans-serif;font-size:clamp(2.4rem,9vw,4.4rem);line-height:1.05;margin:0 0 12px}
+header p{font-size:1.1rem;max-width:520px;margin:0 auto}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:20px 22px;margin:22px 0;box-shadow:6px 6px 0 var(--ink)}
+.card h2{font-family:'Bowlby One',Impact,sans-serif;font-size:1.3rem;margin:0 0 6px;color:var(--pink)}
+.card p{margin:0}
+.evidence{font-size:.9rem;font-weight:700;color:var(--teal);margin-top:8px!important}
+.meter{margin:34px 0;text-align:center}
+.bar{height:26px;border:3px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--card)}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--pink));transition:width 2.4s cubic-bezier(.2,.8,.2,1)}
+.meter small{display:block;margin-top:8px;font-weight:700}
+.btnrow{text-align:center;margin:30px 0}
+button{font:inherit;font-weight:800;background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:12px 22px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+#verdict{margin-top:18px;font-weight:800;min-height:3em}
+footer{text-align:center;font-size:.85rem;margin-top:40px;opacity:.85}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="stamp">CASE FILE: CLASSIFIED (BADLY)</div>
+  <h1>Yusra: The Official Investigation</h1>
+  <p>After weeks of research (about four minutes), our team has gathered undeniable proof of her legendary brain moments.</p>
+</header>
+
+<section class="card">
+  <h2>Exhibit A: The Loading Screen</h2>
+  <p>Yusra's brain is always on "Buffering...". Sometimes it gets to 99% and just gives up for the day.</p>
+  <p class="evidence">Evidence: she once waited for a website to load while it was already open.</p>
+</section>
+
+<section class="card">
+  <h2>Exhibit B: Directions</h2>
+  <p>Google Maps says "turn left" and Yusra turns right out of pure confidence. The GPS has filed a formal complaint.</p>
+  <p class="evidence">Evidence: she has taken the scenic route to the shop 14 times. It is next door.</p>
+</section>
+
+<section class="card">
+  <h2>Exhibit C: Common Sense</h2>
+  <p>Common sense is not that common, and Yusra is definitely not that common either. It left the building years ago and didn't leave a forwarding address.</p>
+  <p class="evidence">Evidence: she searched for her phone... using her phone.</p>
+</section>
+
+<section class="card">
+  <h2>Exhibit D: Passwords</h2>
+  <p>Her password is "password". She forgot it. She reset it to "password1". She forgot that too.</p>
+  <p class="evidence">Evidence: the "Forgot password?" button knows her by name.</p>
+</section>
+
+<section class="card">
+  <h2>Exhibit E: The Plot Twist</h2>
+  <p>Every smart plan she makes has one tiny flaw: it's her. Still, the chaos is top tier and honestly the group chat would be boring without it.</p>
+  <p class="evidence">Evidence: you're reading this and smiling. Admit it.</p>
+</section>
+
+<section class="meter">
+  <h3 style="margin:0 0 10px">Official Yusra Brain Cell Meter</h3>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <small id="pct">Calculating...</small>
+</section>
+
+<div class="btnrow">
+  <button id="run">Run final scientific test</button>
+  <div id="verdict" aria-live="polite"></div>
+</div>
+
+<footer>Made with love, sarcasm and zero brain cells (hers, not mine). No Yusras were harmed. Her pride, maybe.</footer>
+</div>
+
+<script>
+(function(){
+  var fill=document.getElementById('fill'),pct=document.getElementById('pct');
+  setTimeout(function(){fill.style.width='3%';pct.textContent='3% brain cells detected (and one is on break)';},300);
+  var lines=[
+    "Result: Yusra tried to read this result upside down. Test failed successfully.",
+    "Result: Scientists say she is 100% legend and 0% instructions-reader.",
+    "Result: She took the test, then asked 'wait, what test?'",
+    "Result: Error 404. Brain not found. Heart of gold, however, detected.",
+    "Result: Confirmed. Yusra is chaos in human form, and we love her for it."
+  ];
+  var i=0;
+  document.getElementById('run').addEventListener('click',function(){
+    document.getElementById('verdict').textContent=lines[i%lines.length];
+    i++;
+  });
+})();
+</script>
+</body>
+</html>
